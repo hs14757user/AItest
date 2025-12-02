@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物的運輸探索之旅</title>
+    <style>
+        /* CSS for Full Screen and Centering */
+        body, html {
+            height: 100%; /* 確保 body 和 html 佔滿視窗 */
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4; /* 輕微的背景色 */
+            display: flex;
+            justify-content: center; /* 水平置中內容 */
+            align-items: center; /* 垂直置中內容 */
+            text-align: center; /* 文字置中 */
+        }
+
+        .container {
+            /* 內容容器，用於結構化 */
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 0.2em;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        /* Image Button Styling */
+        .image-button {
+            /* 讓圖片看起來像按鈕，且可聚焦 */
+            border: none;
+            padding: 0;
+            background: none;
+            cursor: pointer;
+            outline: none; /* 移除預設外框，使用下面的 focus 樣式 */
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .image-button img {
+            width: 100%;
+            max-width: 300px; /* 限制圖片最大寬度 */
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-button:hover,
+        .image-button:focus {
+            /* 滑鼠懸停或聚焦時的視覺效果 */
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>植物的運輸探索之旅</h1>
+        
+        <p class="subtitle">點擊下方圖片，開啟您的綠色奇蹟探索</p>
+
+        <button class="image-button" id="start-button" aria-label="開始探索，點擊開啟 1.html" tabindex="0">
+            <img src="0.png" alt="點擊開始探索植物運輸的圖片按鈕">
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startButton = document.getElementById('start-button');
+            const targetUrl = '1.html';
+
+            // 1. 處理點擊事件
+            const openTarget = () => {
+                window.location.href = targetUrl;
+            };
+
+            startButton.addEventListener('click', openTarget);
+
+            // 2. 處理鍵盤事件 (Enter 或 Space)
+            startButton.addEventListener('keydown', (event) => {
+                // 檢查是否為 Enter 鍵或 Space 鍵
+                if (event.key === 'Enter' || event.key === ' ') {
+                    // 阻止預設行為 (例如 Space 鍵會捲動頁面)
+                    event.preventDefault(); 
+                    openTarget();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

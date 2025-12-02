@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年輪的故事 - 樹輪年代學</title>
+    <style>
+        :root {
+            --primary-color: #5D4037;
+            --secondary-color: #8D6E63;
+            --accent-color: #FF7043;
+            --bg-color: #fdfbf7;
+            --text-color: #3e2723;
+            --highlight-red: #d32f2f;
+            --highlight-blue: #1976d2;
+            --highlight-green: #388e3c;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* Header & Student Info */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .student-info {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-weight: bold;
+        }
+
+        .input-group input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        /* Content Layout */
+        .content-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .text-col {
+            flex: 6;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: justify;
+        }
+
+        .question-col {
+            flex: 4;
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ffe0b2;
+            position: sticky;
+            top: 20px;
+        }
+
+        .kw-red { color: var(--highlight-red); font-weight: bold; }
+        .kw-blue { color: var(--highlight-blue); font-weight: bold; }
+        .kw-green { color: var(--highlight-green); font-weight: bold; }
+
+        h3.q-title {
+            color: var(--accent-color);
+            margin-top: 0;
+            font-size: 1.1em;
+            border-bottom: 1px dashed var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        details {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        summary {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .hint-content {
+            margin-top: 5px;
+            padding: 8px;
+            background: rgba(255,255,255,0.6);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        /* Images Section */
+        .images-section {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .img-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+        
+        .img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+        }
+
+        .full-width-text {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        /* Submit Area */
+        .submit-area {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: #eefeef;
+            border: 2px dashed #4CAF50;
+            border-radius: 10px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1.2em;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #4e342e;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .submit-status {
+            margin-top: 15px;
+            font-weight: bold;
+            height: 20px;
+        }
+
+        /* Footer Nav */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 15px 0;
+            margin-top: auto;
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            align-items: center;
+        }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            background-color: #555;
+            transition: background 0.3s;
+        }
+        .nav-link:hover {
+            background-color: #777;
+        }
+        
+        .nav-link.next-page {
+            background-color: var(--highlight-green);
+        }
+        
+        .nav-link.disabled {
+            background-color: #555;
+            opacity: 0.5;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+
+        .status-msg {
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .content-row { flex-direction: column; }
+            .question-col { position: static; width: auto; }
+            .images-section { flex-direction: column; }
+            .student-info { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>年輪的故事 - 樹輪年代學</h1>
+        <div class="student-info">
+            <div class="input-group">
+                <label for="class">班級：</label>
+                <input type="text" id="class" placeholder="請輸入班級">
+            </div>
+            <div class="input-group">
+                <label for="seat">座號：</label>
+                <input type="text" id="seat" placeholder="請輸入座號">
+            </div>
+            <div class="input-group">
+                <label for="name">姓名：</label>
+                <input type="text" id="name" placeholder="請輸入姓名">
+            </div>
+        </div>
+    </header>
+
+    <div class="content-row">
+        <div class="text-col">
+            <p>
+                近些年來世界古典提琴拍賣價格驚人，讓人們看到了收藏的價值。如<span class="kw-red">阿馬蒂家族</span>、<span class="kw-red">安東尼奧·斯特拉迪瓦里</span>、<span class="kw-red">瓜爾內裡家族</span>、施泰納、瓜達尼尼等著名提琴大師製作的提琴價格是非常昂貴。而這些名琴幾乎都是在<span class="kw-blue">十八世紀初</span>(西元 <span class="kw-blue">1690 年</span>至西元 <span class="kw-blue">1750 年</span>)製作完成的。
+            </p>
+        </div>
+        <div class="question-col">
+            <h3 class="q-title">🤔 思考討論一</h3>
+            <p>為什麼目前認為最好的提琴皆是在西元 1690 年至西元 1750 年製作完成的，以我們現代的科學與工藝，製作不出更好的琴嗎?</p>
+            <textarea id="ans1" placeholder="請在此輸入你的看法..."></textarea>
+            <details>
+                <summary>💡 給個提示</summary>
+                <div class="hint-content">
+                    試著從「材料」的角度思考。除了工藝技術外，當時的「氣候」是否造就了特殊的木材密度或品質？這或許是現代科技難以完全複製的自然條件。
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <div class="content-row">
+        <div class="text-col">
+            <p>
+                關於這個問題，科學家也提出了不同的看法。這是一個跟「<span class="kw-blue">年輪(樹輪)</span>」有關的故事。1984 年，天文學家帕西瓦爾·羅威爾指派天文學家<span class="kw-red">安德魯·道格拉斯</span>（A. E. Douglass），前往亞利桑那州旗竿市建立天文台。道格拉斯發現用來建造天文臺的木材，橫剖面上有個相同寬度的樹輪，身為天文學家的他，為了證實<span class="kw-blue">太陽黑子活動</span>是以 <span class="kw-green">11 年為周期</span>，意外發現當地樹輪寬窄形態也有著 11 年週期類似的變化，故而聯想到樹輪可能反應出氣候變化，因而建立樹輪學的基本原理與方法，開始了樹輪相關的系統研究，奠定了當代的<span class="kw-red">樹輪年代學</span>的基礎。
+            </p>
+            <p>
+                科學家發現，大約在 1645 年至 1715 年，當時的太陽黑子活動非常罕見，而我們從近一千年地表氣溫變化的資料來看，約在 <span class="kw-blue">1650 年至 1750 年間</span>，全球<span class="kw-green">氣溫出現下降</span>的現象，這段時間，樹木生長緩慢，<span class="kw-green">樹輪顏色較深</span>，<span class="kw-green">質地緊密材質強韌</span>，正是製作提琴最好的材料。即使現在太陽黑子也是處於活動罕見時期，但是地表溫度卻不見下降，所以，即使我們現在擁有更高科技與藝術，我們也沒有那麼適合的木材材質來製作提琴了。
+            </p>
+        </div>
+        <div class="question-col">
+            <h3 class="q-title">🤔 思考討論二</h3>
+            <p>為什麼一樣處於太陽黑子活動罕見時期，現今的溫度卻沒有與西元 1650 年至 1750 年間一樣低溫呢?</p>
+            <textarea id="ans2" placeholder="請在此輸入你的看法..."></textarea>
+            <details>
+                <summary>💡 給個提示</summary>
+                <div class="hint-content">
+                    思考一下現代社會與 300 年前有什麼巨大的改變？工業革命後，人類的活動產生了大量的什麼氣體？這與「溫室效應」有什麼關係？
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <div class="images-section">
+        <div class="img-wrapper">
+            <img src="4_1.png" alt="年輪與氣候變遷示意圖 1" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'img-placeholder\'>圖片 4_1.png 缺漏</div>'">
+        </div>
+        <div class="img-wrapper">
+            <img src="4_2.png" alt="年輪與氣候變遷示意圖 2" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'img-placeholder\'>圖片 4_2.png 缺漏</div>'">
+        </div>
+    </div>
+
+    <div class="content-row">
+        <div class="text-col">
+            <p>
+                其實，道格拉斯並非史上第一個研究樹輪的科學家，在西元 1500 年，廣博多學的<span class="kw-red">李奧納多·達文西</span>（Leonardo da Vinci）就曾指出<span class="kw-green">樹輪數目</span>可以代表這棵樹的年齡，而樹輪寬窄與其形成時期的氣候之間有著密切關係，因此他還以樹輪寬度來推論當地歷年<span class="kw-green">降雨</span>的情形。
+            </p>
+        </div>
+        <div class="question-col">
+            <h3 class="q-title">🤔 思考討論三</h3>
+            <p>木材與樹輪在我們的生活中天天可見，從李奧納多·達文西的發現一直到道格拉斯研究發現，這中間經過了 500 年，這 500 年間似乎是樹輪研究的斷層時期，為什麼這 500 年間，沒有人去從事樹輪的研究呢?</p>
+            <textarea id="ans3" placeholder="請在此輸入你的看法..."></textarea>
+            <details>
+                <summary>💡 給個提示</summary>
+                <div class="hint-content">
+                    可以從科學發展的歷史背景思考：是否受限於觀測儀器？或是科學家關注的焦點不同？
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <div class="submit-area">
+        <h3>🚀 完成了嗎？</h3>
+        <p>請確認上方基本資料與三個問題都已填寫完畢，再點擊下方按鈕提交。</p>
+        <button id="submit-btn" class="submit-btn" disabled onclick="submitData()">📤 提交答案</button>
+        <div class="submit-status" id="submit-status"></div>
+    </div>
+
+    <div class="full-width-text">
+        <p>
+            1914 年，來自美國自然史博物館的<span class="kw-red">克拉克·韋士勒</span>找上道格拉斯，希望能用年輪定年的方法來估計美國西南方<span class="kw-blue">原住民遺址</span>的年代，這項成功的計畫延續 15 年。除了用來研究氣候變化的模式和考古遺跡的年代，樹輪年代學還可以用來推估<span class="kw-blue">冰河移動</span>和<span class="kw-blue">火山噴發</span>的時間。
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    <div class="nav-container">
+        <a href="3.html" class="nav-link">← 上一頁</a>
+        <span class="status-msg" id="status-msg">請提交答案以解鎖下一頁</span>
+        <a href="./5.html" class="nav-link next-page disabled" id="next-btn">下一頁 →</a>
+    </div>
+</footer>
+
+<script>
+    // ==========================================
+    // 已更新您的新 Google Apps Script 網址
+    // ==========================================
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxw1eSTlNyAVZCCfEfyPIHG7LXn9JyHNjV125Rky_fDUBZEpDcBKqicobC7T5uluZrqjQ/exec"; 
+
+    const inputs = document.querySelectorAll('input[type="text"]');
+    const textareas = document.querySelectorAll('textarea');
+    const submitBtn = document.getElementById('submit-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const statusMsg = document.getElementById('status-msg');
+    const submitStatus = document.getElementById('submit-status');
+
+    // 檢查所有欄位是否填寫
+    function checkCompletion() {
+        let allFilled = true;
+        
+        // 檢查基本資料
+        inputs.forEach(input => {
+            if (input.value.trim().length === 0) allFilled = false;
+        });
+
+        // 檢查問題回答
+        textareas.forEach(area => {
+            if (area.value.trim().length === 0) allFilled = false;
+        });
+
+        // 啟用或禁用提交按鈕 (只有尚未提交成功時才啟用)
+        if (allFilled && !nextBtn.classList.contains('unlocked')) {
+            submitBtn.disabled = false;
+            submitStatus.textContent = "";
+            submitStatus.style.color = "#333";
+        } else if (!nextBtn.classList.contains('unlocked')) {
+            submitBtn.disabled = true;
+        }
+    }
+
+    // 綁定輸入事件
+    inputs.forEach(input => input.addEventListener('input', checkCompletion));
+    textareas.forEach(area => area.addEventListener('input', checkCompletion));
+
+    // 提交資料函式
+    function submitData() {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ 資料上傳中...";
+        submitStatus.textContent = "正在連線到雲端試算表...";
+
+        const formData = {
+            classInfo: document.getElementById('class').value,
+            seatInfo: document.getElementById('seat').value,
+            nameInfo: document.getElementById('name').value,
+            ans1: document.getElementById('ans1').value,
+            ans2: document.getElementById('ans2').value,
+            ans3: document.getElementById('ans3').value
+        };
+
+        fetch(scriptURL, {
+            method: 'POST',
+            body: JSON.stringify(formData),
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' } // 避開 CORS 預檢
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                // 成功
+                submitBtn.textContent = "✅ 上傳成功";
+                submitBtn.style.backgroundColor = "#4CAF50";
+                submitStatus.textContent = "答案已儲存！下一頁按鈕已解鎖。";
+                submitStatus.style.color = "green";
+                
+                // 解鎖下一頁
+                nextBtn.classList.remove('disabled');
+                nextBtn.classList.add('unlocked');
+                statusMsg.textContent = "🎉 作答完成，請前往下一頁！";
+                statusMsg.style.color = "#8BC34A";
+                
+                // 鎖定輸入框避免重複修改
+                inputs.forEach(i => i.disabled = true);
+                textareas.forEach(t => t.disabled = true);
+            } else {
+                throw new Error(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            submitBtn.disabled = false;
+            submitBtn.textContent = "📤 提交答案";
+            submitStatus.textContent = "❌ 上傳失敗，請檢查網路或稍後再試。";
+            submitStatus.style.color = "red";
+        });
+    }
+</script>
+
+</body>
+</html>
